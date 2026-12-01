@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Christmas at the Crossroads — Bible Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --ink:        #1C1109;
+  --clay:       #8B3A2A;
+  --clay-light: #B8503D;
+  --cream:      #F5EFE1;
+  --cream-dark: #E8DFC8;
+  --straw:      #C8A96E;
+  --dust:       #9E8A72;
+  --offwhite:   #FAF7F0;
+  --bg: var(--offwhite);
+  --fg: var(--ink);
+  --card-bg: #fff;
+  --card-border: var(--cream-dark);
+  --tab-bg: var(--cream-dark);
+  --tab-active-bg: var(--ink);
+  --tab-active-fg: var(--cream);
+  --rule: var(--clay);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #110d08;
+    --fg: var(--cream);
+    --card-bg: #1e1510;
+    --card-border: #3a2a1a;
+    --tab-bg: #2a1f14;
+    --tab-active-bg: var(--cream);
+    --tab-active-fg: var(--ink);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #110d08;
+  --fg: var(--cream);
+  --card-bg: #1e1510;
+  --card-border: #3a2a1a;
+  --tab-bg: #2a1f14;
+  --tab-active-bg: var(--cream);
+  --tab-active-fg: var(--ink);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Crimson Pro', Georgia, serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* ── NAV BACK LINK ── */
+.back-nav {
+  background: var(--ink);
+  padding: 0;
+}
+.back-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px max(20px, env(safe-area-inset-left, 0px));
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dust);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.back-nav a:hover { color: var(--cream); }
+.back-nav a svg { width: 14px; height: 14px; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  padding: 48px max(20px, env(safe-area-inset-left, 0px)) 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(139,58,42,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--straw);
+  margin: 0 0 16px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 900;
+  color: var(--cream);
+  margin: 0 0 14px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.hero-sub {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--dust);
+  margin: 0;
+}
+.hero-rule {
+  width: 48px; height: 3px;
+  background: var(--clay);
+  margin: 24px auto 0;
+  border: none;
+}
+
+/* ── WEEK TABS ── */
+.week-tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(200,169,110,0.15);
+}
+.week-tabs {
+  display: flex;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 max(0px, env(safe-area-inset-left, 0px));
+}
+.week-tab {
+  flex: 1;
+  padding: 14px 8px;
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dust);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.week-tab:hover { color: var(--cream); }
+.week-tab.active {
+  color: var(--straw);
+  border-bottom-color: var(--straw);
+}
+
+/* ── WEEK PANEL ── */
+.week-panel { display: none; }
+.week-panel.active { display: block; }
+
+/* ── WEEK HEADER BAND ── */
+.week-header {
+  background: var(--clay);
+  padding: 32px max(20px, env(safe-area-inset-left, 0px));
+  text-align: center;
+}
+.week-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,239,225,0.65);
+  margin: 0 0 8px;
+}
+.week-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--cream);
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+.week-texts {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(245,239,225,0.75);
+  margin: 0;
+}
+
+/* ── SECTION CARDS ── */
+.sections {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px max(16px, env(safe-area-inset-left, 0px)) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.section-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.section-toggle {
+  width: 100%;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--fg);
+  transition: background 0.15s;
+}
+.section-toggle:hover { background: rgba(139,58,42,0.04); }
+
+.section-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay);
+  min-width: 28px;
+  flex-shrink: 0;
+}
+.section-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  flex: 1;
+  min-width: 0;
+}
+.section-chevron {
+  width: 18px; height: 18px;
+  flex-shrink: 0;
+  color: var(--dust);
+  transition: transform 0.25s;
+}
+.section-card.open .section-chevron {
+  transform: rotate(180deg);
+}
+
+.section-body {
+  display: none;
+  padding: 0 24px 28px;
+  border-top: 1px solid var(--card-border);
+}
+.section-card.open .section-body { display: block; }
+
+/* ── SECTION CONTENT ── */
+.big-idea {
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  background: rgba(139,58,42,0.07);
+  border-left: 3px solid var(--clay);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--clay);
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .big-idea { background: rgba(139,58,42,0.18); }
+}
+:root[data-theme="dark"] .big-idea { background: rgba(139,58,42,0.18); }
+
+.section-body p {
+  margin: 16px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: var(--fg);
+}
+.section-body h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dust);
+  margin: 24px 0 8px;
+}
+.section-body ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.section-body ul li {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-bottom: 4px;
+}
+
+/* scripture list */
+.scripture-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0;
+}
+.scripture-ref-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dust);
+}
+.scripture-ref-texts {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--clay);
+}
+
+/* progress within a sub-heading */
+.subsection-rule {
+  width: 32px; height: 2px;
+  background: var(--straw);
+  border: none;
+  margin: 20px 0 0;
+}
+
+/* reflection prompt */
+.reflection-block {
+  margin: 24px 0 0;
+  padding: 18px 20px;
+  background: rgba(200,169,110,0.08);
+  border-radius: 2px;
+}
+.reflection-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--straw);
+  margin: 0 0 10px;
+}
+.reflection-q {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--fg);
+  margin: 0 0 12px;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+.reflection-block textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px 12px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+  border-radius: 2px;
+  resize: vertical;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.reflection-block textarea:focus { border-color: var(--clay); }
+
+/* discussion questions */
+.discussion-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.discussion-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.q-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--clay);
+  padding-top: 3px;
+}
+.q-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.q-input {
+  grid-column: 2;
+  margin-top: 8px;
+}
+.q-input textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 12px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+  border-radius: 2px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.q-input textarea:focus { border-color: var(--clay); }
+
+/* prayer section */
+.prayer-block {
+  margin: 20px 0 0;
+}
+.prayer-row {
+  margin-bottom: 20px;
+}
+.prayer-row label {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dust);
+  margin-bottom: 8px;
+}
+.prayer-row textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px 12px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+  border-radius: 2px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.prayer-row textarea:focus { border-color: var(--clay); }
+
+/* insight callout */
+.insight-box {
+  margin: 20px 0 0;
+  padding: 18px 20px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .insight-box { background: #2a1f14; }
+}
+:root[data-theme="dark"] .insight-box { background: #2a1f14; }
+
+.insight-box-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--straw);
+  margin: 0 0 10px;
+}
+.insight-box p {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--cream);
+}
+.insight-box strong {
+  color: var(--straw);
+}
+
+/* key insight line */
+.key-insight {
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  background: rgba(139,58,42,0.07);
+  border-left: 3px solid var(--clay);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--clay);
+  line-height: 1.5;
+}
+
+/* challenge block */
+.challenge-block {
+  margin: 20px 0 0;
+  padding: 18px 20px;
+  background: rgba(200,169,110,0.1);
+  border-top: 2px solid var(--straw);
+}
+.challenge-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--straw);
+  margin: 0 0 8px;
+}
+.challenge-block p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+/* progression bar */
+.progression {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 16px 0 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--dust);
+}
+.progression span { color: var(--straw); }
+.prog-sep { color: var(--card-border); font-size: 0.8rem; }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: var(--ink);
+  padding: 32px max(20px, env(safe-area-inset-left, 0px));
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dust);
+  margin: 0 0 8px;
+}
+.footer-logo a {
+  color: var(--straw);
+  text-decoration: none;
+}
+.footer-copy {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 0.85rem;
+  color: rgba(158,138,114,0.6);
+  margin: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Back link -->
+<nav class="back-nav">
+  <a href="index.html">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 3L5 8l5 5"/>
+    </svg>
+    Crossroads Hat Co.
+  </a>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <p class="hero-eyebrow">Men's Bible Study</p>
+  <h1>Christmas at the Crossroads</h1>
+  <p class="hero-sub">A three-week Advent devotional</p>
+  <hr class="hero-rule">
+</header>
+
+<!-- Week Tabs -->
+<div class="week-tabs-wrap">
+  <div class="week-tabs" role="tablist">
+    <button class="week-tab active" role="tab" onclick="showWeek(0)" id="tab-0">Week 1</button>
+    <button class="week-tab" role="tab" onclick="showWeek(1)" id="tab-1">Week 2</button>
+    <button class="week-tab" role="tab" onclick="showWeek(2)" id="tab-2">Week 3</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     WEEK 1 — THE CROSSROADS OF HOPE
+════════════════════════════════════════ -->
+<div class="week-panel active" id="week-0">
+  <div class="week-header">
+    <p class="week-number">Week 1 · Advent</p>
+    <h2 class="week-title">The Crossroads of Hope</h2>
+    <p class="week-texts">Isaiah 7:14 &nbsp;·&nbsp; Isaiah 9:6–7 &nbsp;·&nbsp; Luke 1:26–38</p>
+  </div>
+
+  <div class="sections">
+
+    <!-- Section 01: Historical Context -->
+    <div class="section-card open" id="w1s1">
+      <button class="section-toggle" onclick="toggleSection('w1s1')" aria-expanded="true">
+        <span class="section-num">01</span>
+        <span class="section-label">Historical Context</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="scripture-ref">
+          <span class="scripture-ref-label">Key Texts</span>
+          <span class="scripture-ref-texts">Isaiah 7:14 · Isaiah 9:6–7 · Luke 1:26–38</span>
+        </div>
+        <div class="big-idea">God is faithful even when His promises seem delayed.</div>
+
+        <p>Isaiah ministered approximately 700 years before Jesus' birth, during one of Judah's most turbulent periods — political instability, foreign threats, spiritual decline, and fear about the future.</p>
+
+        <p>In Isaiah 7, King Ahaz was terrified of invading armies and trusted political alliances more than God. In this atmosphere of fear and uncertainty, God promised a coming Deliverer.</p>
+
+        <h4>The Long Wait</h4>
+        <p>Between the close of the Old Testament and the birth of Christ, Israel endured approximately 400 years without a prophetic voice. Persia, Greece, and Rome ruled during this broader era, and Israel longed for freedom.</p>
+        <p>Many Jews expected a military king who would overthrow Rome. Instead, God sent a Savior born in a manger.</p>
+
+        <div class="reflection-block">
+          <p class="reflection-label">Reflection</p>
+          <p class="reflection-q">Where in your life are you currently waiting on God?</p>
+          <textarea placeholder="Write your thoughts here…" oninput="saveNote('w1s1-reflection', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 02: Literary Context -->
+    <div class="section-card" id="w1s2">
+      <button class="section-toggle" onclick="toggleSection('w1s2')" aria-expanded="false">
+        <span class="section-num">02</span>
+        <span class="section-label">Literary Context</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <h4>Isaiah 7:14</h4>
+        <p>This prophecy was originally given as a sign to King Ahaz. The immediate context concerns Judah's crisis, but the prophecy ultimately points beyond Ahaz to the Messiah.</p>
+        <p><em>Biblical pattern: Near fulfillment → Greater future fulfillment.</em> Matthew later identifies Jesus as the ultimate fulfillment of Isaiah's prophecy.</p>
+
+        <h4>Isaiah 9:6–7</h4>
+        <p>Isaiah moves from Judah's present darkness to future hope:</p>
+        <ul>
+          <li>Darkness → Light → Child → King → Eternal Kingdom</li>
+        </ul>
+        <p>The promised child is both human ("a Child is born") and divine ("Mighty God"). This is one of the clearest messianic prophecies in the Old Testament.</p>
+
+        <h4>Luke 1:26–38</h4>
+        <p>Luke intentionally emphasizes God's initiative, Mary's humility, and the fulfillment of ancient promises. Gabriel connects Jesus directly to David's throne and God's covenant promises.</p>
+        <div class="key-insight">Luke is proclaiming: The waiting is over.</div>
+
+        <h4>Scripture Observations &amp; Personal Notes</h4>
+        <textarea placeholder="Record your observations on these passages…" style="width:100%;min-height:90px;padding:10px 12px;font-family:'Crimson Pro',Georgia,serif;font-size:1rem;line-height:1.6;color:var(--fg);background:var(--bg);border:1px solid var(--card-border);border-radius:2px;resize:vertical;outline:none;margin-top:8px;" oninput="saveNote('w1s2-notes', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+      </div>
+    </div>
+
+    <!-- Section 03: Group Discussion -->
+    <div class="section-card" id="w1s3">
+      <button class="section-toggle" onclick="toggleSection('w1s3')" aria-expanded="false">
+        <span class="section-num">03</span>
+        <span class="section-label">Group Discussion</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <ul class="discussion-list">
+          <li>
+            <span class="q-num">1.</span>
+            <span class="q-text">What stands out most from these passages?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w1-q1', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">2.</span>
+            <span class="q-text">What does this reveal about God's character?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w1-q2', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">3.</span>
+            <span class="q-text">How does this challenge the way we lead our families and live our faith?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w1-q3', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">4.</span>
+            <span class="q-text">What practical step of obedience is God inviting you to take this week?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w1-q4', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 04: Personal Application & Prayer -->
+    <div class="section-card" id="w1s4">
+      <button class="section-toggle" onclick="toggleSection('w1s4')" aria-expanded="false">
+        <span class="section-num">04</span>
+        <span class="section-label">Personal Application &amp; Prayer</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="insight-box">
+          <p class="insight-box-label">Insight for Men</p>
+          <p>The original audience waited centuries without seeing fulfillment. Many men today struggle similarly — waiting for prayers to be answered, for healing, for breakthrough, or for direction.</p>
+          <p><strong>God's silence does not equal God's absence.</strong></p>
+        </div>
+
+        <p style="margin-top:20px;">Spend time praying specifically through this week's theme and encouraging accountability.</p>
+
+        <div class="prayer-block">
+          <div class="prayer-row">
+            <label>Personal Prayer Requests</label>
+            <textarea placeholder="Write your prayer requests…" oninput="saveNote('w1-prayer1', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+          <div class="prayer-row">
+            <label>Who Can I Encourage or Pray For This Week?</label>
+            <textarea placeholder="Name someone and how you'll encourage them…" oninput="saveNote('w1-prayer2', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+          <div class="prayer-row">
+            <label>My Weekly Commitment &amp; Accountability Plan</label>
+            <textarea placeholder="What will you commit to this week?" oninput="saveNote('w1-prayer3', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sections -->
+</div><!-- /week-0 -->
+
+
+<!-- ═══════════════════════════════════════
+     WEEK 2 — THE CROSSROADS OF FAITH
+════════════════════════════════════════ -->
+<div class="week-panel" id="week-1">
+  <div class="week-header">
+    <p class="week-number">Week 2 · Advent</p>
+    <h2 class="week-title">The Crossroads of Faith</h2>
+    <p class="week-texts">Matthew 1:18–25 &nbsp;·&nbsp; Luke 2:1–7</p>
+  </div>
+
+  <div class="sections">
+
+    <!-- Section 01: Historical Context -->
+    <div class="section-card open" id="w2s1">
+      <button class="section-toggle" onclick="toggleSection('w2s1')" aria-expanded="true">
+        <span class="section-num">01</span>
+        <span class="section-label">Historical Context</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="scripture-ref">
+          <span class="scripture-ref-label">Key Texts</span>
+          <span class="scripture-ref-texts">Matthew 1:18–25 · Luke 2:1–7</span>
+        </div>
+        <div class="big-idea">Faith obeys God before understanding all the details.</div>
+
+        <h4>Jewish Culture &amp; Betrothal</h4>
+        <p>Joseph and Mary were betrothed. Jewish betrothal was much more serious than modern engagement. A betrothed couple:</p>
+        <ul>
+          <li>Was legally committed</li>
+          <li>Could only separate through divorce</li>
+          <li>Did not yet live together</li>
+        </ul>
+        <p>When Mary became pregnant, Joseph faced public shame and personal heartbreak. Under normal circumstances, everyone would assume immorality. Joseph faced a crossroads between protecting himself or obeying God.</p>
+
+        <h4>Roman Rule</h4>
+        <p>Luke 2 occurs under Roman occupation. Caesar Augustus ordered a census. From a human perspective, Rome appeared to control history. From God's perspective, He was using Caesar's decree to fulfill Micah 5:2 by bringing Joseph and Mary to Bethlehem.</p>
+        <div class="key-insight">What looked like political power was actually divine providence.</div>
+
+        <div class="reflection-block">
+          <p class="reflection-label">Reflection</p>
+          <p class="reflection-q">Where is God asking you to trust and obey Him?</p>
+          <textarea placeholder="Write your thoughts here…" oninput="saveNote('w2s1-reflection', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 02: Literary Context -->
+    <div class="section-card" id="w2s2">
+      <button class="section-toggle" onclick="toggleSection('w2s2')" aria-expanded="false">
+        <span class="section-num">02</span>
+        <span class="section-label">Literary Context</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <h4>Matthew's Gospel</h4>
+        <p>Matthew writes primarily to a Jewish audience. His focus is:</p>
+        <ul>
+          <li>Fulfilled prophecy</li>
+          <li>Jesus as Messiah</li>
+          <li>Jesus as the promised King</li>
+        </ul>
+        <p>Matthew frequently uses the phrase: <em>"That it might be fulfilled…"</em></p>
+        <p>Joseph becomes a model of righteous obedience. Notice:</p>
+        <ul>
+          <li>God speaks</li>
+          <li>Joseph obeys</li>
+        </ul>
+        <p>No debate. No hesitation. No recorded complaint.</p>
+
+        <h4>Luke's Gospel</h4>
+        <p>Luke highlights God's activity among ordinary people. Luke intentionally contrasts:</p>
+        <ul>
+          <li>Caesar Augustus — appears powerful</li>
+          <li>A newborn child — actually is powerful</li>
+        </ul>
+        <div class="key-insight">Luke repeatedly demonstrates that God's kingdom often arrives through humble means.</div>
+
+        <h4>Scripture Observations &amp; Personal Notes</h4>
+        <textarea placeholder="Record your observations on these passages…" style="width:100%;min-height:90px;padding:10px 12px;font-family:'Crimson Pro',Georgia,serif;font-size:1rem;line-height:1.6;color:var(--fg);background:var(--bg);border:1px solid var(--card-border);border-radius:2px;resize:vertical;outline:none;margin-top:8px;" oninput="saveNote('w2s2-notes', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+      </div>
+    </div>
+
+    <!-- Section 03: Group Discussion -->
+    <div class="section-card" id="w2s3">
+      <button class="section-toggle" onclick="toggleSection('w2s3')" aria-expanded="false">
+        <span class="section-num">03</span>
+        <span class="section-label">Group Discussion</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <ul class="discussion-list">
+          <li>
+            <span class="q-num">1.</span>
+            <span class="q-text">What stands out most from these passages?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w2-q1', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">2.</span>
+            <span class="q-text">What does this reveal about God's character?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w2-q2', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">3.</span>
+            <span class="q-text">How does this challenge the way we lead our families and live our faith?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w2-q3', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">4.</span>
+            <span class="q-text">What practical step of obedience is God inviting you to take this week?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w2-q4', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 04: Personal Application & Prayer -->
+    <div class="section-card" id="w2s4">
+      <button class="section-toggle" onclick="toggleSection('w2s4')" aria-expanded="false">
+        <span class="section-num">04</span>
+        <span class="section-label">Personal Application &amp; Prayer</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="insight-box">
+          <p class="insight-box-label">Insight for Men</p>
+          <p>Joseph's faith is rarely discussed compared to Mary's. Yet Joseph teaches men:</p>
+          <ul style="color:var(--cream);margin:8px 0 0;padding-left:18px;">
+            <li>Integrity under pressure</li>
+            <li>Obedience without recognition</li>
+            <li>Leadership rooted in trust</li>
+          </ul>
+          <p>Joseph likely never fully understood God's plan. He obeyed anyway. Many men want certainty before action. <strong>Scripture often presents obedience before clarity.</strong></p>
+        </div>
+
+        <p style="margin-top:20px;">Spend time praying specifically through the week's theme and encouraging accountability among the men.</p>
+
+        <div class="prayer-block">
+          <div class="prayer-row">
+            <label>Personal Prayer Requests</label>
+            <textarea placeholder="Write your prayer requests…" oninput="saveNote('w2-prayer1', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+          <div class="prayer-row">
+            <label>Who Can I Encourage or Pray For This Week?</label>
+            <textarea placeholder="Name someone and how you'll encourage them…" oninput="saveNote('w2-prayer2', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+          <div class="prayer-row">
+            <label>My Weekly Commitment &amp; Accountability Plan</label>
+            <textarea placeholder="What will you commit to this week?" oninput="saveNote('w2-prayer3', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sections -->
+</div><!-- /week-1 -->
+
+
+<!-- ═══════════════════════════════════════
+     WEEK 3 — THE CROSSROADS OF SURRENDER
+════════════════════════════════════════ -->
+<div class="week-panel" id="week-2">
+  <div class="week-header">
+    <p class="week-number">Week 3 · Advent</p>
+    <h2 class="week-title">The Crossroads of Surrender</h2>
+    <p class="week-texts">Matthew 2:1–12 &nbsp;·&nbsp; Luke 2:8–20</p>
+  </div>
+
+  <div class="sections">
+
+    <!-- Section 01: Historical Context -->
+    <div class="section-card open" id="w3s1">
+      <button class="section-toggle" onclick="toggleSection('w3s1')" aria-expanded="true">
+        <span class="section-num">01</span>
+        <span class="section-label">Historical Context</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="scripture-ref">
+          <span class="scripture-ref-label">Key Texts</span>
+          <span class="scripture-ref-texts">Matthew 2:1–12 · Luke 2:8–20</span>
+        </div>
+        <div class="big-idea">Every man must decide how he will respond to Jesus.</div>
+
+        <h4>The Shepherds</h4>
+        <p>Shepherds occupied one of the lowest positions in society. They were often overlooked, distrusted, and poor. Yet God chose shepherds as the first public witnesses of Christ's birth.</p>
+        <div class="key-insight">God delights in revealing Himself to humble people.</div>
+
+        <h4>The Magi</h4>
+        <p>The Magi were likely educated men from the East — wealthy, influential, and knowledgeable. Unlike the shepherds, they possessed status and resources. Yet they traveled great distances to worship Christ.</p>
+
+        <h4>Three Responses</h4>
+        <p>The Christmas story unites:</p>
+        <ul>
+          <li>The poor shepherd</li>
+          <li>The wealthy scholar</li>
+        </ul>
+        <p>Herod represents a third response. Unlike the shepherds and Magi, he viewed Jesus as a threat. His concern was not worship but control. Throughout history, many have responded to Christ similarly.</p>
+
+        <div class="reflection-block">
+          <p class="reflection-label">Reflection</p>
+          <p class="reflection-q">Where is God asking you to surrender control?</p>
+          <textarea placeholder="Write your thoughts here…" oninput="saveNote('w3s1-reflection', this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 02: Literary Context -->
+    <div class="section-card" id="w3s2">
+      <button class="section-toggle" onclick="toggleSection('w3s2')" aria-expanded="false">
+        <span class="section-num">02</span>
+        <span class="section-label">Literary Context</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <h4>Matthew's Contrast</h4>
+        <p>Matthew presents a contrast between different responses to Jesus. Notice the progression:</p>
+        <ul>
+          <li>The Magi seek Jesus.</li>
+          <li>Religious leaders know about Jesus.</li>
+          <li>Herod opposes Jesus.</li>
+        </ul>
+        <div class="key-insight">Knowledge alone is not enough. The religious leaders understood the prophecy but never traveled to Bethlehem. The Magi acted on what they knew.</div>
+
+        <h4>Luke's Emphasis</h4>
+        <p>Luke emphasizes worship and proclamation. The shepherds:</p>
+        <ul>
+          <li>Hear the message</li>
+          <li>Investigate the message</li>
+          <li>Believe the message</li>
+          <li>Share the message</li>
+        </ul>
+        <div class="key-insight">This pattern becomes a model for Christian discipleship. Encounter with Christ naturally produces testimony.</div>
+
+        <h4>Scripture Observations &amp; Personal Notes</h4>
+        <textarea placeholder="Record your observations on these passages…" style="width:100%;min-height:90px;padding:10px 12px;font-family:'Crimson Pro',Georgia,serif;font-size:1rem;line-height:1.6;color:var(--fg);background:var(--bg);border:1px solid var(--card-border);border-radius:2px;resize:vertical;outline:none;margin-top:8px;" oninput="saveNote('w3s2-notes', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+      </div>
+    </div>
+
+    <!-- Section 03: Group Discussion -->
+    <div class="section-card" id="w3s3">
+      <button class="section-toggle" onclick="toggleSection('w3s3')" aria-expanded="false">
+        <span class="section-num">03</span>
+        <span class="section-label">Group Discussion</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <ul class="discussion-list">
+          <li>
+            <span class="q-num">1.</span>
+            <span class="q-text">What stands out most from these passages?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w3-q1', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">2.</span>
+            <span class="q-text">What does this reveal about God's character?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w3-q2', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">3.</span>
+            <span class="q-text">How does this challenge the way we lead our families and live our faith?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w3-q3', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+          <li>
+            <span class="q-num">4.</span>
+            <span class="q-text">What practical step of obedience is God inviting you to take this week?</span>
+            <div class="q-input"><textarea placeholder="Your answer…" oninput="saveNote('w3-q4', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 04: Personal Application & Prayer -->
+    <div class="section-card" id="w3s4">
+      <button class="section-toggle" onclick="toggleSection('w3s4')" aria-expanded="false">
+        <span class="section-num">04</span>
+        <span class="section-label">Personal Application &amp; Prayer</span>
+        <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="insight-box">
+          <p class="insight-box-label">Responses to Jesus</p>
+          <p>Every person ultimately stands beside one of these groups:</p>
+          <ul style="color:var(--cream);margin:10px 0 0;padding-left:18px;">
+            <li><strong>The Shepherds</strong> — Willing and eager to believe.</li>
+            <li><strong>The Magi</strong> — Seeking, sacrificing, and worshiping.</li>
+            <li><strong>Herod</strong> — Resisting God's authority.</li>
+            <li><strong>The Religious Leaders</strong> — Knowing truth without responding to it.</li>
+          </ul>
+        </div>
+
+        <p style="margin-top:20px;">Christmas is not merely about celebrating Christ's arrival. It is about deciding how we will respond to His lordship.</p>
+        <p>We all eventually arrive at a crossroads where we must decide whether God is trustworthy enough to follow. Christmas reminds us that God keeps His promises — even when fulfillment seems delayed, faith seems costly, and surrender seems difficult.</p>
+        <div class="key-insight">The manger is proof that God's plan is always moving forward, even when men cannot see it.</div>
+
+        <div class="challenge-block" style="margin-top:20px;">
+          <p class="challenge-label">Christmas Challenge</p>
+          <p>Identify the crossroads God has placed before you this year and commit that area to Christ.</p>
+          <div class="progression" style="margin-top:12px;">
+            <span>Promise</span><span class="prog-sep">›</span>
+            <span>Waiting</span><span class="prog-sep">›</span>
+            <span>Faith</span><span class="prog-sep">›</span>
+            <span>Obedience</span><span class="prog-sep">›</span>
+            <span>Worship</span>
+          </div>
+        </div>
+
+        <div class="prayer-block" style="margin-top:24px;">
+          <div class="prayer-row">
+            <label>Personal Prayer Requests</label>
+            <textarea placeholder="Write your prayer requests…" oninput="saveNote('w3-prayer1', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+          <div class="prayer-row">
+            <label>Who Can I Encourage or Pray For This Week?</label>
+            <textarea placeholder="Name someone and how you'll encourage them…" oninput="saveNote('w3-prayer2', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+          <div class="prayer-row">
+            <label>My Weekly Commitment &amp; Accountability Plan</label>
+            <textarea placeholder="What will you commit to this week?" oninput="saveNote('w3-prayer3', this.value)" onfocus="this.style.borderColor='var(--clay)'" onblur="this.style.borderColor='var(--card-border)'"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sections -->
+</div><!-- /week-2 -->
+
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p class="footer-logo">
+    <a href="index.html">Crossroads Hat Co.</a>
+  </p>
+  <p class="footer-copy">Christmas at the Crossroads &copy; 2024 &mdash; Bible Study</p>
+</footer>
+
+<script>
+// ── Week tab switching ──
+function showWeek(idx) {
+  document.querySelectorAll('.week-tab').forEach(function(t, i) {
+    t.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.week-panel').forEach(function(p, i) {
+    p.classList.toggle('active', i === idx);
+  });
+  // Remember tab
+  try { localStorage.setItem('devot-week', idx); } catch(e) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Section accordion ──
+function toggleSection(id) {
+  var card = document.getElementById(id);
+  var isOpen = card.classList.contains('open');
+  card.classList.toggle('open', !isOpen);
+  card.querySelector('.section-toggle').setAttribute('aria-expanded', !isOpen);
+}
+
+// ── Persist notes ──
+function saveNote(key, val) {
+  try { localStorage.setItem('devot-' + key, val); } catch(e) {}
+}
+
+// ── Restore on load ──
+(function restoreState() {
+  try {
+    // Restore week
+    var savedWeek = localStorage.getItem('devot-week');
+    if (savedWeek !== null) showWeek(parseInt(savedWeek, 10));
+
+    // Restore all textareas
+    document.querySelectorAll('textarea[oninput]').forEach(function(ta) {
+      var match = ta.getAttribute('oninput').match(/saveNote\('([^']+)'/);
+      if (match) {
+        var val = localStorage.getItem('devot-' + match[1]);
+        if (val) ta.value = val;
+      }
+    });
+  } catch(e) {}
+})();
+</script>
+
+</body>
+</html>
