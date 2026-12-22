@@ -48,7 +48,8 @@
     "addressCountry": "US"
   },
   "sameAs": [
-    "https://www.instagram.com/crossroadshatcompany"
+    "https://www.instagram.com/crossroadshatcompany",
+    "https://www.youtube.com/@Crossroadshatcompany"
   ]
 }
 </script>
@@ -232,6 +233,43 @@
   .ring-2 { width: 560px; height: 560px; }
   .ring-3 { width: 700px; height: 700px; }
 
+  /* ─── HERO SLIDESHOW ─── */
+  .hero-show { background: var(--ink); padding-top: 64px; }
+  .hero-stage { position: relative; }
+  .hero-slides {
+    position: relative; width: 100%;
+    aspect-ratio: 16 / 9; max-height: calc(100vh - 64px);
+    overflow: hidden; background: var(--ink);
+  }
+  .hero-slide {
+    position: absolute; inset: 0; opacity: 0;
+    transition: opacity 1.2s ease; pointer-events: none;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .hero-show-overlay {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 56px 24px 22px;
+    background: linear-gradient(to top, rgba(28,17,9,0.78), rgba(28,17,9,0));
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .hero-show-overlay .hero-actions { justify-content: center; }
+  .hero-dots { display: flex; gap: 10px; }
+  .hero-dot {
+    width: 10px; height: 10px; border-radius: 50%; padding: 0;
+    border: 1px solid var(--cream); background: transparent; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-dot.active { background: var(--straw); border-color: var(--straw); transform: scale(1.2); }
+  .hero-verse-band { padding: 36px 24px; text-align: center; max-width: 860px; margin: 0 auto; }
+  @media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+  @media (max-width: 768px) {
+    .hero-show-overlay { position: static; padding: 18px 16px 6px; gap: 14px; background: none; }
+    .hero-show-overlay .hero-actions { flex-direction: row; gap: 14px; }
+    .hero-show-overlay .hero-actions a { width: auto; padding: 9px 16px; font-size: 0.7rem; }
+    .hero-verse-band { padding: 28px 20px; }
+  }
+
   /* ─── DIVIDER STRIP ─── */
   .strip {
     background: var(--clay);
@@ -320,6 +358,38 @@
   }
   .product-featured-info .product-price {
     font-size: 1.2rem; color: var(--straw);
+  }
+
+  /* ─── COLLECTION TABS ─── */
+  .collection-tabs {
+    max-width: 1100px; margin: 0 auto 32px;
+    display: flex; border-bottom: 1px solid var(--cream-dark);
+  }
+  .collection-tab {
+    flex: 1; padding: 16px 12px; background: none; border: none;
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem;
+    font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--dust); cursor: pointer; transition: color 0.2s, border-color 0.2s;
+  }
+  .collection-tab:hover { color: var(--ink); }
+  .collection-tab.active { color: var(--clay); border-bottom-color: var(--clay); }
+  .collection-panel { display: none; }
+  .collection-panel.active { display: block; }
+  .collection-intro {
+    max-width: 1100px; margin: 0 auto 28px; text-align: center;
+    font-family: 'Crimson Pro', serif; font-size: 1.1rem; color: var(--dust);
+  }
+  .collection-intro a { color: var(--clay); font-weight: 600; }
+  .product-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .product-grid.three .product-img { aspect-ratio: 1/1; }
+  .product-grid.three .product-info { padding: 20px 20px 24px; }
+  .product-grid.three .product-name { font-size: 1.1rem; }
+  .product-badge.limited { background: var(--straw); color: var(--ink); }
+  @media (max-width: 900px) { .product-grid.three { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) {
+    .product-grid.three { grid-template-columns: 1fr; }
+    .collection-tab { font-size: 0.65rem; letter-spacing: 0.08em; padding: 14px 6px; }
   }
 
   .product-grid {
@@ -690,6 +760,8 @@
   .social-btn--instagram svg { fill: #fff; stroke: none; }
   .social-btn--facebook { background: #1877f2; color: #fff; }
   .social-btn--facebook svg { fill: #fff; stroke: none; }
+  .social-btn--youtube { background: #ff0000; color: #fff; }
+  .social-btn--youtube svg { fill: #fff; stroke: none; }
 
   /* ─── FOOTER ─── */
   footer {
@@ -793,36 +865,33 @@
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <p class="hero-eyebrow">Where Country Meets Soul</p>
-    <h1 class="hero-title">
-      Hats &amp;
-      <em>Threads</em>
-      Wear Your Testimony.
-    </h1>
-    <div class="hero-divider"></div>
-    <p class="hero-body">
-      The crossroads is where the hard times hit, the struggles get real, the trials shape you. <strong>God meets you right where you are.</strong> Wear that truth.
-    </p>
-    <div class="hero-verse">
-      <p class="hero-verse-text">"When you pass through the waters, I will be with you; and when you pass through the rivers, they will not sweep over you. When you walk through the fire, you will not be burned; the flames will not set you ablaze."</p>
-      <p class="hero-verse-ref">— Isaiah 43:2</p>
+<section class="hero-show" aria-label="Crossroads Hat Co. photos">
+  <div class="hero-stage">
+  <div class="hero-slides">
+    <div class="hero-slide active">
+      <img src="https://raw.githubusercontent.com/crossrdhat/crossroadshat/main/images/guitarhero.jpeg" alt="Man playing acoustic guitar in a Crossroads Hat Co. tee and trucker hat">
     </div>
-    <div class="hero-actions">
-      <a href="#products" class="btn-primary">Shop Now</a>
-      <a href="#story" class="btn-ghost">Our Story →</a>
+    <div class="hero-slide">
+      <img src="https://raw.githubusercontent.com/crossrdhat/crossroadshat/main/images/sunglasseshero.jpeg" alt="Man in a Crossroads Hat Co. crewneck and trucker hat on a Texas porch" loading="lazy">
+    </div>
+    <div class="hero-slide">
+      <img src="https://raw.githubusercontent.com/crossrdhat/crossroadshat/main/images/junehero.jpeg" alt="Woman smiling in a Crossroads Hat Co. logo tee" loading="lazy">
+    </div>
+    <div class="hero-slide">
+      <img src="https://raw.githubusercontent.com/crossrdhat/crossroadshat/main/images/chandlerhero.jpeg" alt="Singer on stage wearing a Crossroads Hat Co. tee and hat" loading="lazy">
     </div>
   </div>
-  <div class="hero-right">
-    <div class="hero-rings">
-      <div class="ring ring-1"></div>
-      <div class="ring ring-2"></div>
-      <div class="ring ring-3"></div>
+  <div class="hero-show-overlay">
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">Shop Now</a>
+        <a href="#story" class="btn-ghost">Our Story →</a>
+      </div>
+      <div class="hero-dots"><button class="hero-dot active" aria-label="Show photo 1" onclick="heroGo(0)"></button><button class="hero-dot" aria-label="Show photo 2" onclick="heroGo(1)"></button><button class="hero-dot" aria-label="Show photo 3" onclick="heroGo(2)"></button><button class="hero-dot" aria-label="Show photo 4" onclick="heroGo(3)"></button></div>
     </div>
-    <div class="hero-logo-wrap">
-      <img src="https://raw.githubusercontent.com/crossrdhat/crossroadshat/main/images/MainLogo.png" alt="Crossroads Hat Co.">
-    </div>
+  </div>
+  <div class="hero-verse-band">
+    <p class="hero-verse-text">"When you pass through the waters, I will be with you; and when you pass through the rivers, they will not sweep over you. When you walk through the fire, you will not be burned; the flames will not set you ablaze."</p>
+    <p class="hero-verse-ref">— Isaiah 43:2</p>
   </div>
 </section>
 
@@ -872,6 +941,63 @@
     </div>
   </div>
 
+  <!-- Collection Tabs -->
+  <div class="collection-tabs" role="tablist">
+    <button class="collection-tab active" role="tab" id="ctab-limited" aria-selected="true" onclick="showCollection('limited')">Limited Edition · War Torn</button>
+    <button class="collection-tab" role="tab" id="ctab-everyday" aria-selected="false" onclick="showCollection('everyday')">Everyday Collection</button>
+  </div>
+
+  <!-- Limited Edition Panel -->
+  <div class="collection-panel active" id="cpanel-limited">
+    <p class="collection-intro">The War Torn × Crossroads limited run. Once it's gone, it's gone. <a href="wartorn.html">Read the story</a></p>
+    <div class="product-grid three">
+      <div class="product-card">
+        <div class="product-img" style="background:#fff;">
+          <img src="https://raw.githubusercontent.com/crossrdhat/crossroadshat/main/images/shirtwt.png" alt="War Torn Tee - Black" style="width:100%;height:100%;object-fit:contain;object-position:center;">
+          <span class="product-badge limited">Limited Edition</span>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Apparel — Limited Edition</p>
+          <h3 class="product-name">War Torn Tee — Black</h3>
+          <p class="product-desc">Black tee with the War Torn design on the back.</p>
+          <div class="product-footer">
+            <a class="shop-now-btn" href="https://crossroadshatcompany.square.site" target="_blank" rel="noopener">Shop Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background:#fff;">
+          <img src="https://raw.githubusercontent.com/crossrdhat/crossroadshat/main/images/tanwt.png" alt="War Torn Trucker Hat - Tan and White" style="width:100%;height:100%;object-fit:contain;object-position:center;">
+          <span class="product-badge limited">Limited Edition</span>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Trucker Hat — Limited Edition</p>
+          <h3 class="product-name">War Torn Trucker — Tan</h3>
+          <p class="product-desc">Tan &amp; white trucker with the War Torn logo up front, &ldquo;Where Country Meets Soul&rdquo; on the back, War Torn on one side and Crossroads Hat Co. on the other.</p>
+          <div class="product-footer">
+            <a class="shop-now-btn" href="https://crossroadshatcompany.square.site" target="_blank" rel="noopener">Shop Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background:#fff;">
+          <img src="https://raw.githubusercontent.com/crossrdhat/crossroadshat/main/images/blackwt.png" alt="War Torn Trucker Hat - Black and White" style="width:100%;height:100%;object-fit:contain;object-position:center;">
+          <span class="product-badge limited">Limited Edition</span>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Trucker Hat — Limited Edition</p>
+          <h3 class="product-name">War Torn Trucker — Black</h3>
+          <p class="product-desc">Black &amp; white trucker with the War Torn logo up front, &ldquo;Where Country Meets Soul&rdquo; on the back, War Torn on one side and Crossroads Hat Co. on the other.</p>
+          <div class="product-footer">
+            <a class="shop-now-btn" href="https://crossroadshatcompany.square.site" target="_blank" rel="noopener">Shop Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Everyday Panel -->
+  <div class="collection-panel" id="cpanel-everyday">
   <!-- Featured Product -->
   <div class="product-featured">
     <div class="product-featured-img">
@@ -949,6 +1075,7 @@
       </div>
     </div>
   </div>
+  </div><!-- /everyday panel -->
 </section>
 <div class="story-section">
   <div class="story" id="story">
@@ -1133,6 +1260,12 @@
   </svg>
   Facebook
 </a>
+            <a href="https://www.youtube.com/@Crossroadshatcompany" target="_blank" rel="noopener" class="social-btn social-btn--youtube">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/>
+              </svg>
+              YouTube
+            </a>
           </div>
         </div>
       </div><!-- /.contact-left -->
@@ -1581,5 +1714,33 @@
   }
 </script>
 
+
+<script>
+function showCollection(which) {
+  ['limited','everyday'].forEach(function(k){
+    var on = k === which;
+    document.getElementById('cpanel-'+k).classList.toggle('active', on);
+    var t = document.getElementById('ctab-'+k);
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on);
+  });
+}
+</script>
+
+<script>
+(function () {
+  var slides = document.querySelectorAll('.hero-slide');
+  var dots = document.querySelectorAll('.hero-dot');
+  var cur = 0, timer;
+  function show(n) {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach(function (el, i) { el.classList.toggle('active', i === cur); });
+    dots.forEach(function (el, i) { el.classList.toggle('active', i === cur); });
+  }
+  function start() { clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 10000); }
+  window.heroGo = function (n) { show(n); start(); };
+  start();
+})();
+</script>
 </body>
 </html>
